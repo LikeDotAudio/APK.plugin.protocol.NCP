@@ -12,6 +12,9 @@ NMOS IS-12 (NCP) device model: JSON in, JSON out, no sockets.
 
 Was `APK:BareMetal/PLUGINS/PLUGIN:protocol:NCP`.
 
+
+**Wiki:** [Documentation/README.md](Documentation/README.md) — principles, architecture and delivery.
+
 ## What it does
 
 `NcpDevice::handle(&str) -> String` takes one IS-12 message and returns one; `take_notifications()` returns the `PropertyChanged` notifications the last call produced, as one messageType 2, or `None`.
@@ -41,7 +44,7 @@ Checked 2026-10-30: `cargo test -p apkaudio-ncp` — 30 passed; the `wasm32-unkn
 - **Every message gets an answer.** `handle` never panics and never returns an empty string — unparseable JSON, an out-of-range `messageType` or a handle outside the schema becomes an Error message (`SRC/src/device.rs`, `handle`; `SRC/tests/protocol.rs`).
 - **Refusal over fabrication — cite or mark.** Every shape and range in `message.rs` names the schema file it came from; what cannot be checked in this tree (MS-05-02 IDs) is marked as such rather than presented as verified (`SRC/src/message.rs`, `SRC/src/model.rs`, `SRC/src/lib.rs`).
 - **A pure function owns no clock.** No registry, no mDNS, no time — those belong to the host (`SRC/src/lib.rs`).
-- **The self test is a plain function** under the `apkaudio_contracts::self_test` contract; it builds the model and sends a malformed command to prove it is answered (`SRC/src/self_test.rs`).
+- **The self test is a plain function** under the `apkaudio_contracts::self_test` contract, run by `cargo test`; it builds the model and sends a malformed command to prove it is answered. There is no `config.ini`, so no config-section check (`SRC/src/self_test.rs`).
 
 ---
 
