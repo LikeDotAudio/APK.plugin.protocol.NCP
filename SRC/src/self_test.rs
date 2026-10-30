@@ -10,10 +10,12 @@
 //! WHY IT IS A PLAIN FUNCTION AND NOT A BUS LOOP
 //!
 //! Eleven of the twenty-nine crates in this workspace link no MQTT client, so
-//! whatever runs their self test is not them — for the in-process protocol
-//! crates it is the orchestrator. A function over the crate's own machinery is
-//! runnable by that supervisor, by `cargo test`, and by a person at a terminal,
-//! and none of the three needs a broker to be up. PLAN-459.01.
+//! whatever runs their self test is not them. For this library nothing on the
+//! bus does: since PLAN-3316.01 the orchestrator links none of the six libraries
+//! to answer for them (`NODE.BareMetal/SRC/Core/ORCHESTRATOR:hunter:VISA/src/main.rs`,
+//! "NO BUS SELF-TEST LISTENER HERE"), so `cargo test` — or a person at a
+//! terminal calling `self_test_json` — is the runner, and neither needs a
+//! broker to be up. PLAN-459.01.
 //!
 //! WHAT A CHECK HERE MAY DO
 //!
@@ -27,17 +29,18 @@ use apkaudio_contracts::self_test::{Check, Depth, Report};
 
 /// The topic segment this crate owns — the `{proto}` in
 /// `APK.audio/System/Protocols/{proto}/…`, and the name its report is filed
-/// under. It must match the section in `config.ini`, which is what
-/// `config_section_still_names_this_module` below asserts.
+/// under. This crate carries no `config.ini` — it has no bus surface, so the
+/// orchestrator's config walk publishes nothing for it — and therefore has no
+/// `config_section_still_names_this_module` check either.
 pub const MODULE: &str = "ncp";
 
 /// Everything this crate can prove about itself at `depth`.
 pub fn self_test(depth: Depth) -> Report {
     let mut report = Report::new(MODULE, depth);
 
-    // Every crate answers these two. The first proves this crate can address
-    // its own mailbox at all; the second proves the name it addresses it with
-    // is the one the config walk publishes it under.
+    // The first proves this crate can address its own mailbox at all. The
+    // config-section check the other crates carry is absent on purpose: there
+    // is no `config.ini` here to name the module.
     report.record(Check::from_result(
         "landing_spots_build",
         Depth::Own,
