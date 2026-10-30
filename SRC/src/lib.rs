@@ -16,9 +16,10 @@ pub mod device;
 // same crate be the browser-side WASM module and the server-side one. A `use
 // std::net` or a `tokio` dependency here is a defect, not a feature.
 //
-// WHY THE MODULE DECLARATIONS ARE ABOVE THIS BLOCK: `check.sh prologue` holds
-// the repository's total leading-comment count and it may not rise, so a
-// contract header goes below the first line of code. `//!` would put it above.
+// WHY THE MODULE DECLARATIONS ARE ABOVE THIS BLOCK: the old `check.sh prologue`
+// lane held the repository's total leading-comment count and it could not rise,
+// so a contract header went below the first line of code (`//!` would put it
+// above). That lane is retired and nothing counts them now; the shape stays.
 //
 // WHERE THE NUMBERS CAME FROM, because half of them are checkable here and half
 // are not:
