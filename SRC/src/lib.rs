@@ -23,8 +23,8 @@ pub mod device;
 // WHERE THE NUMBERS CAME FROM, because half of them are checkable here and half
 // are not:
 //
-//   IS-12 v1.0.1  IS in this tree, at `APK:Softapps/Documentation Management/
-//                 WebScraper/scrapes/specs-amwa-tv-is-12-MD/`. Every message
+//   IS-12 v1.0.1  IS in this tree, at `PODS/POD.THIN/Softapps/CAPTURE/
+//                 CAPTURE.WebScraper/scrapes/specs-amwa-tv-is-12-MD/`. Every message
 //                 shape, every required field and every numeric range in
 //                 `message.rs` was read off those schemas and is cited there.
 //   MS-05-02      IS NOT in this tree. Class IDs, property IDs and the

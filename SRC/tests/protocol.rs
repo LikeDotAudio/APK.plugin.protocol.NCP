@@ -9,7 +9,7 @@ use serde_json::{json, Value};
 // disagreement with the specification rather than with a previous run of this
 // file.
 //
-// Source for each: `APK:Softapps/Documentation Management/WebScraper/scrapes/
+// Source for each: `PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.WebScraper/scrapes/
 // specs-amwa-tv-is-12-MD/is-12/releases/v1.0.1/docs/`.
 
 fn ask(device: &mut NcpDevice, request: Value) -> Value {

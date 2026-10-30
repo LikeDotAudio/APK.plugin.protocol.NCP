@@ -7,7 +7,7 @@ use serde_json::Value;
 //
 // EVERY SHAPE AND EVERY RANGE HERE WAS READ OFF THE HARVESTED SCHEMAS, not off
 // a memory of the specification. They are in this repository at
-// `APK:Softapps/Documentation Management/WebScraper/scrapes/
+// `PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.WebScraper/scrapes/
 // specs-amwa-tv-is-12-MD/is-12/releases/v1.0.1/APIs/schemas/resolved/`, and the
 // file each constraint came from is named beside it. That is step 2 of the
 // source document's build order, and it was already done -- see PLAN-317.01.
