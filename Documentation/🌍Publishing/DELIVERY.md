@@ -6,3 +6,7 @@ Nothing is built or shipped from this repository since 2026-10-30 (LOOSE-ncp).
 |---|---|
 | plugin workspace / images | none — removed from `DISCOVERY.Engine/SRC/Cargo.toml` members and from the `COPY` list of `NODE.BareMetal/Docker/Dockerfile` |
 | GitHub | `https://github.com/LikeDotAudio/APK.plugin.protocol.NCP.git`, a submodule of the monorepo, kept as a pointer; pushed by `.apk.scripts/deploy_all.py` |
+
+## Delivered from the 2026-10-30 audit
+
+- **Retired cleanly; revival recipe made versioned** — the audit found the retirement meets the standard (no action). Its one note — the revival steps re-added a `../../LIBRARY/LIB.NCP/SRC` workspace path and a sibling `COPY` — is addressed: `README.md` now says to revive it standalone (SDK by `sdk-v*` tag, consumed by git tag, reached by the engine through a `members/` link + `[patch]`), host first.

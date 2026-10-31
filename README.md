@@ -11,7 +11,7 @@
 | **Spec sources it cited** | `PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.WebScraper/scrapes/specs-amwa-tv-is-12-MD/` |
 | **GitHub** | https://github.com/LikeDotAudio/APK.plugin.protocol.NCP.git — kept, never deleted |
 
-To revive it: restore `SRC/` from that commit, add `"../../LIBRARY/LIB.NCP/SRC"` back to the workspace members and the matching `COPY` line to `PODS/POD.THICK/NODE.BareMetal/Docker/Dockerfile`, and write the host first — a model with no host is what retired it.
+To revive it: write the host first — a model with no host is what retired it. Then restore `SRC/` from that commit and make it standalone the way LIB.MAC_LOOKUP is (no `workspace =`, own `edition`, `apkaudio-contracts` from APK.plugin.SDK by `sdk-v*` tag, see `.apk.scripts/plugin_standalone.py`); the host takes it by git tag, and the engine reaches it through a `SRC/members/LIB.NCP` link plus a `[patch]` entry — not a `../../LIBRARY/LIB.NCP/SRC` member path or a sibling `COPY`.
 
 **Wiki:** [Documentation/README.md](Documentation/README.md)
 
