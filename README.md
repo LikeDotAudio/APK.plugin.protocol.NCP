@@ -8,7 +8,7 @@
 |---|---|
 | **Last source** | commit `69de5d4` of this repository (`git checkout 69de5d4 -- SRC` brings back the crate, its 26 protocol tests and its self test) |
 | **Live IS-12 / NCP work** | `PODS/POD.THICK/DISCOVERY.Engine/SRC/members/PLUGIN.NMOS_CONTROL` (NMOS control on the bus) |
-| **Spec sources it cited** | `PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.WebScraper/scrapes/specs-amwa-tv-is-12-MD/` |
+| **Spec sources it cited** | the CAPTURE.WebScraper corpus `specs-amwa-tv-is-12` (its key in `scrapes/INDEX.json`, which resolves it to the HTML and Markdown folders) |
 | **GitHub** | https://github.com/LikeDotAudio/APK.plugin.protocol.NCP.git — kept, never deleted |
 
 To revive it: write the host first — a model with no host is what retired it. Then restore `SRC/` from that commit and make it standalone the way LIB.MAC_LOOKUP is (no `workspace =`, own `edition`, `apkaudio-contracts` from APK.plugin.SDK by `sdk-v*` tag, see `.apk.scripts/plugin_standalone.py`); the host takes it by git tag, and the engine reaches it through a `SRC/members/LIB.NCP` link plus a `[patch]` entry — not a `../../LIBRARY/LIB.NCP/SRC` member path or a sibling `COPY`.
