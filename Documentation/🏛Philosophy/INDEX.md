@@ -7,5 +7,5 @@ The principles this code keeps, each pointed at the code that keeps it.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
-| [PRINCIPLES.md](PRINCIPLES.md) | Principles — LIB.NCP |
+| [PRINCIPLES.md](PRINCIPLES.md) | Principles — LIB.NCP (retired) |
 <!-- /wiki:index -->

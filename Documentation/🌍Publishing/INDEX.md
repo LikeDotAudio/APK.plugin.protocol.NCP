@@ -7,5 +7,5 @@ How it is built, shipped, and where it lands — its delivery.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
-| [DELIVERY.md](DELIVERY.md) | Delivery — LIB.NCP |
+| [DELIVERY.md](DELIVERY.md) | Delivery — LIB.NCP (retired) |
 <!-- /wiki:index -->
