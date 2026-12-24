@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — LIB.NCP (retired) |
+| [INTERFACES.md](INTERFACES.md) | APK.plugin.protocol.NCP — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — LIB.NCP |
 <!-- /wiki:index -->
