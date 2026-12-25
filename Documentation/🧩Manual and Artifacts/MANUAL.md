@@ -4,7 +4,7 @@ This manual uses ASD-STE100 Simplified Technical English.
 
 ## Purpose
 
-LIB.NCP is retired. It was retired on 2026-10-30. The repository holds no code. You cannot install it or start it.
+LIB.NCP is retired. Its retirement date is 2026-10-30. The repository holds no code. You cannot install it or start it.
 
 It was a Rust model of NMOS IS-12 (NCP) and MS-05. No program used it.
 
